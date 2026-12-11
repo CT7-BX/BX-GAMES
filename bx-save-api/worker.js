@@ -27,6 +27,14 @@ function corsHeaders(origin, env) {
 function clean(value, max) {
   return String(value ?? "").trim().replace(/[\u0000-\u001f\u007f]/g, "").slice(0, max);
 }
+async function rateLimitKey(request, env) {
+  const ip = request.headers.get("cf-connecting-ip");
+  if (!ip) return null;
+  const day = new Date().toISOString().slice(0, 10);
+  const input = new TextEncoder().encode(ip + "|" + day + "|" + (env.RATE_LIMIT_SALT || ""));
+  const digest = await crypto.subtle.digest("SHA-256", input);
+  return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
 function validHttpsUrl(value) {
   try {
     const url = new URL(value);
@@ -98,6 +106,16 @@ async function handle(request, env) {
     if (!REGIONS.has(item.region)) return json({ error: "Região inválida." }, 400);
     if (!PROGRESS.has(item.progress)) return json({ error: "Progresso inválido." }, 400);
     if (!validHttpsUrl(item.sourceUrl)) return json({ error: "A fonte precisa ser um link HTTPS válido." }, 400);
+    const limitKey = await rateLimitKey(request, env);
+    if (limitKey) {
+      await env.BX_SAVE_DB.prepare("DELETE FROM submission_limits WHERE updated_at < datetime('now', '-2 days')").run();
+      const limited = await env.BX_SAVE_DB.prepare(
+        `INSERT INTO submission_limits (key_hash, count, updated_at) VALUES (?, 1, CURRENT_TIMESTAMP)
+         ON CONFLICT(key_hash) DO UPDATE SET count = count + 1, updated_at = CURRENT_TIMESTAMP
+         RETURNING count`
+      ).bind(limitKey).first();
+      if (limited && limited.count > 5) return json({ error: "Limite diário de contribuições atingido. Tente novamente amanhã." }, 429);
+    }
     const id = crypto.randomUUID();
     await env.BX_SAVE_DB.prepare(
       `INSERT INTO contributions
