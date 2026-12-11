@@ -48,3 +48,10 @@ CREATE TABLE IF NOT EXISTS saves (
 CREATE INDEX IF NOT EXISTS idx_saves_game_status ON saves(game_id, status, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_saves_cusa ON saves(cusa);
 CREATE INDEX IF NOT EXISTS idx_contributions_status ON contributions(status, created_at DESC);
+
+-- Per-day hashed network key; old rows are pruned during contribution requests.
+CREATE TABLE IF NOT EXISTS submission_limits (
+  key_hash TEXT PRIMARY KEY,
+  count INTEGER NOT NULL DEFAULT 0,
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
