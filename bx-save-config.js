@@ -1,2 +1,2 @@
-/* BX-SAVE API endpoint. Keep empty until the Cloudflare Worker is deployed. */
-window.BX_SAVE_API_URL = '';
+/* BX-SAVE API endpoint — deployed Cloudflare Worker. */
+window.BX_SAVE_API_URL = 'https://bx-save-api.4rt949zpj8.workers.dev';
