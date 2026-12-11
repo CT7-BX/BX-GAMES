@@ -43,3 +43,15 @@
 .bx-save-entry h4{margin:0 0 7px;font:800 13px var(--display)}.bx-save-entry p{margin:0;color:#aaaab6;font-size:10px;line-height:1.5}
 .bx-save-entry-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.bx-save-entry-meta span{border:1px solid #3a3a46;border-radius:5px;padding:4px 6px;color:#c5c5d0;font-size:9px}
 @media(max-width:520px){.bx-save-heading{display:block}.bx-save-status{display:inline-block;margin-top:9px}.bx-save-filters{grid-template-columns:1fr 1fr}.bx-save-footer{align-items:flex-start;flex-direction:column}}
+
+/* BX-SAVE contribution form */
+.bx-save-form{margin-top:14px;padding:14px;border:1px solid #383844;border-radius:9px;background:#14141b}
+.bx-save-form[hidden]{display:none!important}.bx-save-form h4{margin:0 0 6px;font:800 14px var(--display)}.bx-save-form>p{color:#9999a8;font-size:10px;line-height:1.5}
+.bx-save-form label{display:flex;flex-direction:column;gap:5px;margin:10px 0;color:#aaaab6;font-size:10px;font-weight:700}
+.bx-save-form input,.bx-save-form textarea,.bx-save-form select{width:100%;min-width:0;border:1px solid #383844;border-radius:6px;background:#1d1d26;color:#eee;padding:9px;font:11px var(--font);outline:none}
+.bx-save-form textarea{min-height:66px;resize:vertical}.bx-save-form input:focus,.bx-save-form textarea:focus,.bx-save-form select:focus{border-color:#b64a5a}
+.bx-save-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.bx-save-form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.bx-save-form-actions button,.bx-save-results [data-retry-saves]{border:1px solid #484853;border-radius:6px;background:#24242d;color:#eee;padding:9px 12px;font-size:10px;font-weight:800}.bx-save-form-actions button[type=submit]{border-color:#8a3949;background:#3c1c27;color:#ffd9df}.bx-save-form-actions button:disabled{opacity:.55}
+.bx-save-form-message{color:#9bd7ae!important}.bx-save-form-message.is-error{color:#f09aa5!important}.bx-save-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.bx-save-entry-note{margin-top:8px!important}.bx-save-entry-link{margin-top:10px!important}.bx-save-entry-link a{color:#ff9aa9;font-weight:800;text-decoration:none}
+@media(max-width:520px){.bx-save-form-grid{grid-template-columns:1fr}}
