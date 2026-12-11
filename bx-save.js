@@ -2,7 +2,7 @@
 (function(){
  'use strict';
  var catalog=[];
- function escapeHTML(v){return String(v||'').replace(/[&<>\"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c];});}
+ function escapeHTML(v){return String(v||'').replace(/[&<>"']/g,function(c){return c==='&'?'&amp;':c==='<'?'&lt;':c==='>'?'&gt;':c==='"'?'&quot;':'&#39;';});}
  function make(tag,cls,text){var el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
  function build(gameId){
   var info=document.querySelector('#gameDialog .dialog-info');if(!info||info.querySelector('.bx-save-tabs'))return;
