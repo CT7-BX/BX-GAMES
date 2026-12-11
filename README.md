@@ -2,6 +2,15 @@
 
 Site independente de descoberta e recomendações de jogos para **PlayStation 4**, com identidade preto/vermelho, interface em português e navegação responsiva.
 
+## BX-SAVE — biblioteca de saves (11/12/2026)
+
+- Aba **Saves** integrada aos detalhes de cada jogo.
+- API preparada em Cloudflare Workers + D1: consulta pública de itens aprovados e envio de contribuições para moderação.
+- Biblioteca gratuita, sem login para consulta; filtros por CUSA, região, versão e progresso.
+- Contribuições entram como pendentes; a aprovação exige revisão da fonte e da compatibilidade.
+- Backend e esquema D1: [bx-save-api/README.md](bx-save-api/README.md).
+- A API ainda precisa ser publicada na conta Cloudflare e sua URL configurada em `bx-save-config.js`. Até essa etapa, a aba informa que a biblioteca online aguarda ativação.
+
 ## BX-GAMES 2.2 — sistema de avaliações (16/11/2026)
 
 - **Notas de 1 a 5 estrelas por jogo**: as avaliações existentes da versão 2.0 são mantidas sem migração destrutiva.
