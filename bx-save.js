@@ -41,7 +41,7 @@
  }
  function render(panel,items){
   var host=panel.querySelector('.bx-save-results'),tab=panel.querySelector('[data-save-tab="saves"]');host.innerHTML='';
-  var count=tab&&tab.querySelector('.bx-save-tab-count');if(count)count.textContent=String(items.length);
+  var count=document.querySelector('#gameDialog [data-save-tab="saves"] .bx-save-tab-count');if(count)count.textContent=String(items.length);
   if(!items.length){host.innerHTML='<div class="bx-save-empty"><span class="bx-save-empty-icon">▤</span><strong>Nenhum save verificado cadastrado ainda</strong><p>Não exibimos arquivos sem origem e compatibilidade confirmadas. Você pode enviar uma sugestão para análise.</p></div>';return;}
   items.forEach(function(x){
    var card=el('article','bx-save-entry');var h=el('h4','',x.title);card.appendChild(h);card.appendChild(el('p','',x.description));
