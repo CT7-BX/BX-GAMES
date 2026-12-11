@@ -8,7 +8,7 @@ Backend inicial do BX-SAVE para o catálogo público do BX-GAMES.
 - `GET /api/saves?gameId=...`: consulta somente registros aprovados; aceita filtros `q`, `cusa`, `region`, `version` e `progress`.
 - `POST /api/contributions`: recebe metadados e link HTTPS de uma fonte autorizada; valida os campos e registra a contribuição como `pending`.
 - CORS limitado ao domínio do BX-GAMES e a origens extras explicitamente configuradas em `ALLOWED_ORIGINS`.
-- Limite de corpo, validação de CUSA/região/progresso, campo honeypot e respostas sem exposição de erros internos.
+- Limite de corpo, validação de CUSA/região/progresso, campo honeypot, limite de cinco contribuições por endereço de rede/dia (chave SHA-256 rotativa diária) e respostas sem exposição de erros internos.
 - Nenhuma contribuição aparece publicamente antes da revisão.
 
 ## Banco D1
