@@ -30,6 +30,8 @@ jobs:
           node --check bx2-engine.js
           node --check bx-reviews-engine.js
           node --check bx2.js
+          node --check bx-save.js
+          node --check bx-save-api/worker.js
           node --test tests/*.test.cjs
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
