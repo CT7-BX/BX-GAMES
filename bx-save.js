@@ -9,9 +9,9 @@
   var tabs=make('div','bx-save-tabs');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Conteúdo do jogo');
   var detailsTab=make('button','bx-save-tab is-active','Detalhes');detailsTab.type='button';detailsTab.dataset.saveTab='details';detailsTab.setAttribute('role','tab');detailsTab.setAttribute('aria-selected','true');
   var savesTab=make('button','bx-save-tab','Saves');savesTab.type='button';savesTab.dataset.saveTab='saves';savesTab.setAttribute('role','tab');savesTab.setAttribute('aria-selected','false');
-  var count=make('span','bx-save-tab-count','0');savesTab.appendChild(count);tabs.append(detailsTab,savesTab);
+  var count=make('span','bx-save-tab-count','0');savesTab.appendChild(count);tabs.appendChild(detailsTab);tabs.appendChild(savesTab);
   var detailPanel=make('section','bx-save-panel');detailPanel.dataset.savePanel='details';
-  var description=info.querySelector(':scope > p');var actions=info.querySelector(':scope > .dialog-buttons');
+  var description=Array.prototype.find.call(info.children,function(el){return el.tagName==='P';});var actions=Array.prototype.find.call(info.children,function(el){return el.classList&&el.classList.contains('dialog-buttons');});
   var anchor=description||actions||null;info.insertBefore(tabs,anchor);info.insertBefore(detailPanel,anchor);
   if(description)detailPanel.appendChild(description);if(actions)detailPanel.appendChild(actions);
   var panel=make('section','bx-save-panel bx-save-library');panel.dataset.savePanel='saves';panel.dataset.saveGame=String(gameId);panel.hidden=true;
